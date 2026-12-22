@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sagaflow
+      POSTGRES_PASSWORD: sagaflow
+      POSTGRES_DB: sagaflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - sagaflow-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sagaflow -d sagaflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__SagaFlow: Host=postgres;Port=5432;Database=sagaflow;Username=sagaflow;Password=sagaflow
+      SagaFlow__Worker__Enabled: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  sagaflow-pg:

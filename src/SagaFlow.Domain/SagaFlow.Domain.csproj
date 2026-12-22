@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SagaFlow.Domain</RootNamespace>
+    <Description>SagaFlow domain model: saga definitions, instances, step records, and the saga state machine.</Description>
+  </PropertyGroup>
+</Project>

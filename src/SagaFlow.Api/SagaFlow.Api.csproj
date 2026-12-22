@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>SagaFlow.Api</RootNamespace>
+    <Description>HTTP API for the SagaFlow orchestrator.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SagaFlow.Infrastructure\SagaFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\SagaFlow.Application\SagaFlow.Application.csproj" />
+    <ProjectReference Include="..\SagaFlow.Domain\SagaFlow.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+  </ItemGroup>
+</Project>
